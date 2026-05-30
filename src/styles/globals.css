@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+/* ── Design Tokens ─────────────────────────────────────────── */
+@theme {
+  /* Canvas (60%) */
+  --color-cloud-dancer: #F3F1ED;
+  --color-warm-parchment: #E8DDD0;
+  --color-linen-mist: #FAF8F5;
+
+  /* Structure (30%) */
+  --color-velvet-espresso: #2B1A11;
+  --color-warm-umber: #5C3D2E;
+  --color-jade-green: #5C7A6B;
+  --color-soft-sage: #8BA89A;
+  --color-deep-forest: #1E3A2F;
+
+  /* Spark (10%) */
+  --color-burnt-sienna: #C36241;
+  --color-coral-blush: #E8956D;
+  --color-golden-amber: #D4A853;
+  --color-ink-shadow: #0D0A07;
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'DM Mono', monospace;
+
+  /* Spacing scale extensions */
+  --spacing-18: 4.5rem;
+  --spacing-22: 5.5rem;
+  --spacing-88: 22rem;
+  --spacing-112: 28rem;
+
+  /* Border radius */
+  --radius-card: 1rem;
+  --radius-chip: 9999px;
+  --radius-button: 0.5rem;
+
+  /* Shadows */
+  --shadow-card: 0 4px 24px 0 rgba(43, 26, 17, 0.08);
+  --shadow-card-hover: 0 12px 40px 0 rgba(43, 26, 17, 0.16);
+  --shadow-feature: 0 24px 64px 0 rgba(43, 26, 17, 0.2);
+}
+
+/* ── Base Styles ────────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-cloud-dancer);
+    color: var(--color-velvet-espresso);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-display);
+    line-height: 1.2;
+    color: var(--color-velvet-espresso);
+  }
+
+  /* Reduced motion — all transitions collapse */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ── Utility Overrides ──────────────────────────────────────── */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .scrollbar-hide {
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
